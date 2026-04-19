@@ -4,10 +4,9 @@ This is where we'll learn using an IDE, Python coding, GitHub. Expand to Cloud w
 Vision: Enhance upon existing functionality for a real world use case. Focus on one trading strategy at a time.
 """
 
-import yfinance as yf
-import pandas as pd
 import matplotlib.pyplot as plt
-from transformers import pipeline
+
+from data import fetch_price_data
 
 def main():
     print("Welcome to GenAI trading!")
@@ -15,12 +14,10 @@ def main():
 
     # Start GenAI trading workflow: fetch, inspect, and visualize market data.
     ticker = "AAPL"
-    data = yf.download(ticker, period="10y", interval="1mo")
+    data = fetch_price_data(ticker, period="10y", interval="1mo")
     if data.empty or "Close" not in data.columns:
         print("No price data available for ticker AAPL.")
         return
-
-    sentiment_pipeline = pipeline("sentiment-analysis")
   
     
 
