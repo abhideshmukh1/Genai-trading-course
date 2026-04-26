@@ -27,3 +27,6 @@ Thumbs.db
 
 # Library
 yfinance/
+
+#Files
+.env
